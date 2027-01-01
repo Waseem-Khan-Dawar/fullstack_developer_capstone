@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import "../assets/style.css";
 import "../assets/bootstrap.min.css";
 
@@ -25,7 +26,11 @@ const Header = () => {
   // Default home page items: Login link
   let home_page_items = (
     <div>
+<<<<<<< HEAD
       <a className="nav_item" href="/login">Login</a>
+=======
+      <Link className="nav_item" to="/login">Login</Link>
+>>>>>>> b67225e (Implement user registration and update deployment configuration)
     </div>
   );
 

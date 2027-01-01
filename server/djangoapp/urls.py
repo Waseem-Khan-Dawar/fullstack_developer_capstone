@@ -8,6 +8,10 @@ app_name = 'djangoapp'
 
 urlpatterns = [
     path('login', views.login_user, name='login'),
+<<<<<<< HEAD
+=======
+    path('register', views.register_user, name='register'),
+>>>>>>> b67225e (Implement user registration and update deployment configuration)
     path('logout', views.logout_request, name='logout'),
     path('getallcarmakes', views.get_all_car_makes, name='get_all_car_makes'),
 
