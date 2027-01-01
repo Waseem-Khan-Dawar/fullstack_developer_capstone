@@ -20,10 +20,28 @@ spec:
         run: dealership
     spec:
       containers:
-      - image: us.icr.io/sn-labs-waseemwm857/dealership:latest
-        imagePullPolicy: Always
-        name: dealership
-        ports:
-        - containerPort: 8000
-          protocol: TCP
+        - name: dealership
+          image: us.icr.io/sn-labs-waseemwm857/dealership:latest
+          imagePullPolicy: Always
+          env:
+            - name: backend_url
+              value: "http://127.0.0.1:3030"
+          ports:
+            - containerPort: 8000
+              protocol: TCP
+
+        - name: dealership-api
+          image: us.icr.io/sn-labs-waseemwm857/dealership-api:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3030
+              protocol: TCP
+
+        - name: mongodb
+          image: mongo:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 27017
+              protocol: TCP
+
       restartPolicy: Always
