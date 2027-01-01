@@ -32,20 +32,25 @@ const PostReview = () => {
       return;
     }
 
-    let model_split = model.split(" ");
-    let make_chosen = model_split[0];
-    let model_chosen = model_split[1];
+    let selectedCar = carmodels.find(
+  car => `${car.CarMake} ${car.CarModel}` === model
+);
+
+    let make_chosen = selectedCar.CarMake;
+    let model_chosen = selectedCar.CarModel;
+
+    console.log("Selected car year:", year);
 
     let jsoninput = JSON.stringify({
-      "name": name,
-      "dealership": id,
-      "review": review,
-      "purchase": true,
-      "purchase_date": date,
-      "car_make": make_chosen,
-      "car_model": model_chosen,
-      "car_year": year,
-    });
+  "name": name,
+  "dealership": id,
+  "review": review,
+  "purchase": true,
+  "purchase_date": date,
+  "car_make": make_chosen,
+  "car_model": model_chosen,
+  "car_year": year,
+});
 
     console.log(jsoninput);
     const res = await fetch(review_url, {
@@ -110,7 +115,13 @@ const PostReview = () => {
       </div >
 
       <div className='input_field'>
-      Car Year <input type="int" onChange={(e) => setYear(e.target.value)} max={2023} min={2015}/>
+      Car Year Car Year <input
+  type="number"
+  value={year}
+  onChange={(e) => setYear(e.target.value)}
+  max={2027}
+  min={1900}
+/>
       </div>
 
       <div>
