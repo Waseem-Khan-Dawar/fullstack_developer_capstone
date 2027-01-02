@@ -1,4 +1,6 @@
-# Full Stack Dealership Review Application
+# fullstack_developer_capstone
+
+## Full Stack Dealership Review Application
 
 ## Project Overview
 
